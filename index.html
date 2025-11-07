@@ -3,123 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Controle de Automação Raphinha</title>
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Controle de Automação do Marques</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* Estilos Gerais e Reset */
+        /* Estilos Gerais e Reset - Tema Escuro Masculino */
         body {
-            font-family: 'Open Sans', Arial, sans-serif; /* Fonte mais suave */
+            font-family: 'Roboto', Arial, sans-serif; /* Fonte moderna e limpa */
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            background-color: #F9F5FF; /* Fundo lavanda bem claro */
+            background-color: #121212; /* Fundo preto/cinza escuro */
             margin: 0;
             padding: 20px;
             box-sizing: border-box;
-            color: #4A235A; /* Texto em tom de roxo escuro */
+            color: #E0E0E0; /* Texto em tom de cinza claro */
             line-height: 1.6;
         }
 
         /* Container Principal */
         .container {
-            background-color: #FFFFFF; /* Fundo branco */
+            background-color: #1E1E1E; /* Fundo do container um pouco mais claro */
             padding: 30px;
-            border-radius: 15px; /* Bordas mais arredondadas */
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Sombra mais suave */
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); /* Sombra mais forte para o tema escuro */
             text-align: center;
-            max-width: 450px; /* Um pouco mais largo para melhor leitura */
+            max-width: 450px;
             width: 100%;
-            transition: transform 0.3s ease; /* Transição para interações */
-        }
-        .container:hover {
-            transform: translateY(-5px); /* Efeito sutil ao passar o mouse */
+            border: 1px solid #333; /* Borda sutil */
         }
 
         /* Título */
         h1 {
-            color: #6A0DAD; /* Roxo vibrante */
+            color: #FFFFFF; /* Branco para destaque */
             margin-bottom: 30px;
-            font-size: 2.2em; /* Fonte maior para melhor legibilidade */
+            font-size: 2.2em;
             font-weight: 700;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
         }
 
         /* Rótulos */
         label {
             display: block;
             margin-bottom: 10px;
-            font-weight: 600;
-            color: #5A2D7D; /* Roxo médio */
+            font-weight: 500;
+            color: #BBBBBB; /* Cinza médio */
             text-align: left;
             font-size: 1.1em;
         }
 
         /* Campo de Input */
         input[type="text"] {
-            width: calc(100% - 22px); /* Ajuste para padding */
+            width: calc(100% - 24px);
             padding: 12px;
             margin-bottom: 25px;
-            border: 2px solid #DDA0DD; /* Borda rosa/lavanda */
-            border-radius: 8px; /* Bordas arredondadas */
+            border: 2px solid #444; /* Borda cinza escura */
+            border-radius: 8px;
             font-size: 1.1em;
-            color: #4A235A;
-            box-sizing: border-box; /* Garante que padding não estoure a largura */
+            color: #E0E0E0;
+            background-color: #2C2C2C; /* Fundo do input */
+            box-sizing: border-box;
             transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
         input[type="text"]:focus {
             outline: none;
-            border-color: #8A2BE2; /* Borda roxa ao focar */
-            box-shadow: 0 0 8px rgba(138, 43, 226, 0.3); /* Sombra suave ao focar */
+            border-color: #007BFF; /* Borda azul ao focar */
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.4); /* Sombra azul ao focar */
         }
 
-        /* Grupo de Botões para Responsividade */
+        /* Grupo de Botões */
         .button-group {
             display: flex;
-            flex-wrap: wrap; /* Permite que os botões quebrem a linha */
+            flex-wrap: wrap;
             justify-content: center;
-            gap: 15px; /* Espaçamento entre os botões */
+            gap: 15px;
             margin-top: 15px;
         }
 
         /* Botões */
         button {
-            flex: 1 1 calc(50% - 15px); /* Para dois botões na linha, com gap */
-            max-width: calc(50% - 15px); /* Limite para flexibilidade */
+            flex: 1 1 calc(50% - 15px);
+            max-width: calc(50% - 15px);
             padding: 15px 20px;
             border: none;
-            border-radius: 10px; /* Bordas mais arredondadas */
+            border-radius: 8px;
             cursor: pointer;
             font-size: 1.1em;
-            font-weight: 600;
+            font-weight: 700;
             color: white;
-            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, transform 0.2s ease;
         }
         button:hover {
-            transform: translateY(-2px); /* Efeito de elevação ao passar o mouse */
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
         }
         button:active {
-            transform: translateY(0); /* Efeito de 'clique' */
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            transform: translateY(0);
         }
 
         /* Botão Ativar */
         button#playBtn {
-            background-color: #8A2BE2; /* Roxo Azulado */
+            background-color: #007BFF; /* Azul vibrante */
         }
         button#playBtn:hover {
-            background-color: #6A0DAD; /* Roxo mais escuro no hover */
+            background-color: #0056b3; /* Azul mais escuro no hover */
         }
 
         /* Botão Pausar */
         button#pauseBtn {
-            background-color: #DC143C; /* Vermelho mais forte */
+            background-color: #D32F2F; /* Vermelho forte e sóbrio */
         }
         button#pauseBtn:hover {
-            background-color: #B22222; /* Vermelho mais escuro no hover */
+            background-color: #B71C1C; /* Vermelho mais escuro no hover */
         }
 
         /* Mensagens de Feedback */
@@ -130,18 +125,18 @@
             font-weight: 600;
             text-align: left;
             line-height: 1.4;
-            display: none; /* Escondido por padrão */
-            word-wrap: break-word; /* Garante que o texto não vaze */
+            display: none;
+            word-wrap: break-word;
         }
         #message.success {
-            background-color: #D8BFD8; /* Fundo rosa claro */
-            color: #4B0082; /* Texto roxo escuro */
-            border: 1px solid #9932CC; /* Borda roxa */
+            background-color: #1a3a1a; /* Fundo verde escuro */
+            color: #a7d7a9; /* Texto verde claro */
+            border: 1px solid #28a745; /* Borda verde */
         }
         #message.error {
-            background-color: #FFC0CB; /* Fundo rosa forte */
-            color: #8B0000; /* Texto vermelho escuro */
-            border: 1px solid #FF69B4; /* Borda rosa vibrante */
+            background-color: #4a1c1c; /* Fundo vermelho escuro */
+            color: #f5c2c2; /* Texto vermelho claro */
+            border: 1px solid #d32f2f; /* Borda vermelha */
         }
 
         /* Media Queries para Responsividade Mobile */
@@ -151,46 +146,29 @@
             }
             .container {
                 padding: 25px 20px;
-                border-radius: 10px;
-                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             }
             h1 {
                 font-size: 1.8em;
-                margin-bottom: 25px;
-            }
-            label {
-                font-size: 1em;
-            }
-            input[type="text"] {
-                font-size: 1em;
-                padding: 10px;
-                margin-bottom: 20px;
             }
             .button-group {
-                flex-direction: column; /* Botões empilham em telas menores */
+                flex-direction: column;
                 gap: 10px;
             }
             button {
-                width: 100%; /* Botões ocupam a largura total */
+                width: 100%;
                 max-width: 100%;
-                font-size: 1em;
-                padding: 12px 15px;
-            }
-            #message {
-                font-size: 0.95em;
-                padding: 12px;
             }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Controle de Automação da Lisa</h1>
+        <h1>Controle de Automação do Marques</h1>
         <label for="phoneNumber">Número do Contato:</label>
         <input type="text" id="phoneNumber" placeholder="Ex:553598534311(BR) / 447522991893(UK)">
 
         <div class="button-group">
-            <button id="playBtn">🌸 Ativar Automação</button>
+            <button id="playBtn">✒️ Ativar Automação</button>
             <button id="pauseBtn">⏸️ Pausar Automação</button>
         </div>
 
@@ -214,7 +192,6 @@
                 return;
             }
 
-            // Validação que aceita APENAS dígitos.
             if (!/^\d+$/.test(phoneNumber)) {
                 messageDiv.textContent = 'Formato de número inválido. Use apenas números (inclua o código do país, sem o +).';
                 messageDiv.className = 'error';
@@ -240,7 +217,6 @@
                     messageDiv.textContent = `Comando "${command === '/play' ? 'Ativar' : 'Pausar'}" enviado para ${phoneNumber}: ${data.message}`;
                     messageDiv.className = 'success';
                 } else {
-                    messageDiv.textContent = `Erro ao enviar comando: ${data.message || 'Resposta inesperada do servidor.'}`;
                     messageDiv.className = 'error';
                 }
             } catch (error) {
